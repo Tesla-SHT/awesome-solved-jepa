@@ -2,7 +2,7 @@
 
 # Awesome Solved JEPA
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#原始声明) [![Community projects](https://img.shields.io/badge/Projects-12-blue.svg)](#社区项目) [![Community resources](https://img.shields.io/badge/Resources-6-1A8F7E.svg)](#社区资源与工具) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#参与贡献)
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#原始声明) [![Community projects](https://img.shields.io/badge/Projects-16-blue.svg)](#社区项目) [![Community resources](https://img.shields.io/badge/Resources-7-1A8F7E.svg)](#社区资源与工具) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#参与贡献)
 
 **孙俊涵 JEPA 声明相关的社区项目与资料。**
 
@@ -36,7 +36,7 @@
 ## 目录
 
 - [原始声明](#原始声明)
-- [社区项目（12）](#社区项目)
+- [社区项目（16）](#社区项目)
   - 🦾 [open_solved_jepa](#open_solved_jepa) · 语言指令与机器人操作
   - 🔬 [tiny-mm-jepa](#tiny-mm-jepa) · 多模态互学
   - 🍽️ [jepa-audit](#audit) · 餐盘反向移动测试
@@ -49,13 +49,18 @@
   - 🔬 [jepa-p-sadl](#jepa-p-sadl) · 切空间原型
   - 🦾 [JEPA-Robot](#jepa-robot) · LIBERO 复现与融合消融
   - 🦾 [Omni-JEPA](#omni-jepa) · 桌面动作反转与控制
-- [社区资源与工具（6）](#社区资源与工具)
+  - 🔬 [ETA-JEPA](#eta-jepa) · Grid9 规划评估
+  - 🦾 [Open-JEPA-VEM](#open-jepa-vem) · 相机黑屏与记忆机制
+  - 🔬 [JEPA-Lite](#jepa-lite) · CPU 训练的文本原型
+  - 🔬 [Push-T JEPA](#pusht-jepa) · 供给正则消融
+- [社区资源与工具（7）](#社区资源与工具)
   - 🧭 [JEPA Radar](#jepa-radar) · 交互式指南
   - 📚 [solved-jepa](#solved-jepa) · 事件归档
   - 🔔 [jepa-watch](#jepa-watch) · 发布提醒
   - 📝 [junhan_sun_jepa](#junhan-sun-jepa) · 证据梳理
   - 📚 [Has JEPA been solved?](#has-jepa-been-solved) · 可视化指南
   - 🧭 [JEPA Solved Tracker](#jepa-solved-tracker) · 发布状态面板
+  - 📚 [World Model Atlas](#world-model-atlas) · 权重索引与核验标准
 - [讨论时间线](#讨论时间线)
 - [参与贡献](#参与贡献)
 
@@ -70,9 +75,9 @@
 孙俊涵是浙江大学博士生。他的[导师][advisors]是浙江大学[章国锋教授][guofeng]和清华大学智能产业研究院（AIR）[赵昊助理教授][hao-zhao]。
 
 > [!IMPORTANT]
-> **截至 2026 年 12 月 18 日**，尚未找到孙俊涵为这次声明发布的论文、代码或模型权重。原帖没有说明怎样算“解决了 JEPA”。以下项目均为社区独立实验，目前尚无可验证的复现。
+> **截至 2026 年 12 月 21 日**，尚未找到孙俊涵为这次声明发布的论文、代码或模型权重。原帖没有说明怎样算“解决了 JEPA”。以下项目均为社区独立实验，目前尚无可验证的复现。
 >
-> 已查阅[孙俊涵的 GitHub][sun-github]、[ZJU3DV][lab-github]、[arXiv][sun-arxiv] 和[孙俊涵的 Hugging Face 账号][sun-weights]。[12 月的 SADL 提交][sadl-dec-update]更新的是此前发布的 SADL。
+> 已查阅[孙俊涵的 GitHub][sun-github]、[ZJU3DV][lab-github]、[arXiv][sun-arxiv] 和[孙俊涵的 Hugging Face 账号][sun-weights]。北京时间 12 月 19 日合入的 [SADL 更新][sadl-dec-update]和 [INTACT-JEPA 修复][intact-dec-update]均为已有项目的维护。SADL 修正了 Direct 推演的对齐并更新了评估采样。INTACT-JEPA 修正了推演历史对齐，恢复了评估默认配置，并更新了安装和数据说明。
 
 ## 社区项目
 
@@ -278,6 +283,58 @@
 
 ![桌面动作反转、空间泛化和组合控制的逐任务结果][omni-jepa-image]
 
+<br>
+
+<a name="eta-jepa"></a>
+
+### ⭐ ETA-JEPA [![GitHub stars][eta-jepa-stars]][eta-jepa]
+
+**作者 plouis01** · [仓库][eta-jepa] · [README][eta-jepa-readme] · [评估结果][eta-jepa-results]
+
+> 一个小型 JEPA 世界模型与规划器，并评估得分有多少来自学习。
+
+作者引用了 12 月 13 日的原帖及 [open_solved_jepa][solved]。在 CleanJepa 的 Grid9 测试中，每项基准包含 1,000 个新任务。ETA-JEPA 在 L2 远目标基准完成 **975/1,000** 项，达到该确定性环境的上限。使用相同规划器的训练帧查表对照在该项基准完成 **0/1,000** 项，但在十项基准中的七项追平了 ETA-JEPA。结果限于小型网格世界。
+
+![ETA-JEPA 与训练帧查表对照在十项 Grid9 基准中的成功次数][eta-jepa-image]
+
+<br>
+
+<a name="open-jepa-vem"></a>
+
+### ⭐ Open-JEPA-VEM [![GitHub stars][open-jepa-vem-stars]][open-jepa-vem]
+
+**作者 Carlos Hu（ada-jh4026）** · [仓库][open-jepa-vem] · [README][open-jepa-vem-readme] · [盲测起点结果][open-jepa-vem-results]
+
+> 用于潜空间世界模型的惊异度门控视觉与本体感知情景记忆。
+
+作者在 [open_solved_jepa][solved] 的基础上加入记忆缓冲区。在 LIBERO-10 的相机黑屏测试中，使用 JEPA 预测补全 20 个仿真步的缺失观测，成功率在 50 次开发组试验中从 **30%** 升至 **38%**，在 50 次盲测试验中从 **32%** 升至 **40%**。在另一项物体移位测试中，重置记忆与马尔可夫策略在合并的 100 次试验中均为 **9%**。
+
+![LIBERO-10 开发起点与盲测起点在正常观测、相机黑屏和物体移位条件下的成功率][open-jepa-vem-image]
+
+<br>
+
+<a name="jepa-lite"></a>
+
+### ⭐ JEPA-Lite [![GitHub stars][jepa-lite-stars]][jepa-lite]
+
+**作者 雷麒（leiqi-ai）** · [仓库][jepa-lite] · [README][jepa-lite-readme] · [评估代码][jepa-lite-eval]
+
+> 轻量文本联合嵌入预测架构。
+
+作者讨论了孙俊涵 12 月 13 日的声明，并借鉴公开的 SADL 与 INTACT 思路，在 CPU 上训练文本原型。语料包含 4 篇文档、16,548 个 token，训练包括 299 步预训练和 300 步读出层训练。作者报告编码器有效秩为 **117.04 / 320**，项目语料上的字符级困惑度为 **4.54**。评估仅覆盖自有文本语料。
+
+<br>
+
+<a name="pusht-jepa"></a>
+
+### ⭐ Push-T JEPA [![GitHub stars][pusht-jepa-stars]][pusht-jepa]
+
+**作者 zhengboju** · [仓库][pusht-jepa] · [README][pusht-jepa-readme] · [研究笔记][pusht-jepa-notes] · [闭环评估代码][pusht-jepa-rollout]
+
+> 一个从零训练的视觉–动作模型和两个对照：`sadl`、`no-supply`、`bc`。
+
+作者核查了 12 月 13 日声明的公开证据，并在纯视觉 Push-T 上测试 INTACT 风格的动作头和基于方差的需求项。在单种子、600 步的 CPU 先导实验中，SADL 风格损失、去除供给正则与行为克隆三组的测试动作 RMSE 分别为 **25.65**、**26.78** 和 **25.59**。在同一组起点、**95%** 目标覆盖率门槛下，三组均为 **0/30**。
+
 
 ## 社区资源与工具
 
@@ -336,11 +393,21 @@ Alexis Plascencia 以玻璃杯掉落的动画讲解潜空间预测和表征坍�
 
 ### JEPA Solved Tracker
 
-**作者 JEPA Solved Tracker** · [网站][jepa-solved-tracker]
+**作者 JEPA Solved Tracker** · [网站][jepa-solved-tracker] · [论文阅读清单][jepa-solved-tracker-papers]
 
 > 状态面板、时间线和来源，并标注最近核查时间。
 
-独立站点，分别追踪论文、代码、权重和独立复现进展，并链接到孙俊涵原帖、此前的 SADL 和 INTACT 工作，以及 [open_solved_jepa][solved]。
+独立站点，分别追踪论文、代码、权重和独立复现进展，并链接到孙俊涵原帖、此前的 SADL 和 INTACT 工作，以及 [open_solved_jepa][solved]。12 月 20 日新增的清单按年份和主题整理 JEPA 论文，并附阅读提示。
+
+<a name="world-model-atlas"></a>
+
+### World Model Atlas [![GitHub stars][world-model-atlas-stars]][world-model-atlas]
+
+**作者 Gerry Burde（Gerry9000）** · [仓库][world-model-atlas] · [README][world-model-atlas-readme] · [目录 JSON][world-model-atlas-catalog]
+
+> 面向 JEPA 和潜空间世界模型的三层研究图谱、开放权重索引、防坍塌基准记录与六项核验进度。
+
+目录将孙俊涵 12 月 13 日的声明标为未经验证，并列出作者设定的核验标准，包括跨模态迁移、实机试验和独立复现。目录也收录公开权重，并将声明进展与社区实验结果分别记录。
 
 
 ## 讨论时间线
@@ -461,7 +528,8 @@ Alexis Plascencia 以玻璃杯掉落的动画讲解潜空间预测和表征坍�
 [lab-github]: https://github.com/zju3dv
 [sun-arxiv]: https://arxiv.org/search/?query=Junhan+Sun&searchtype=author&order=-announced_date_first
 [sun-weights]: https://huggingface.co/DavidSunok
-[sadl-dec-update]: https://github.com/zju3dv/SADL/commit/dc19e23622091251d84ce31cf69b6f8c9e5c493c
+[sadl-dec-update]: https://github.com/zju3dv/SADL/compare/dc19e23622091251d84ce31cf69b6f8c9e5c493c...193a50621ddfc47a5a5f07c5a93c700b2b22fefc
+[intact-dec-update]: https://github.com/zju3dv/INTACT-JEPA/commit/69f8a2e96c00417a1df1b321e736d2e2634ebe30
 [centered-libero]: https://github.com/vanwayplus/open_solved_jepa/blob/83d3af6bd679f65f5573591074dbd1e550533523/benchmarks/01_libero_40/v0_20shot_closedloop.json
 [centered-reversal]: https://github.com/vanwayplus/open_solved_jepa/blob/83d3af6bd679f65f5573591074dbd1e550533523/benchmarks/02_unseen_language/bidirectional_zero_wlex_3d.json
 [centered-readme]: https://github.com/vanwayplus/open_solved_jepa/blob/83d3af6bd679f65f5573591074dbd1e550533523/README.md
@@ -477,3 +545,27 @@ Alexis Plascencia 以玻璃杯掉落的动画讲解潜空间预测和表征坍�
 [omni-jepa-readme]: https://github.com/172412593/omni-jepa/blob/49eb4fdbb6e72186d196cee503b2b643e8346fd4/README.md
 [omni-jepa-benchmarks]: https://github.com/172412593/omni-jepa/blob/49eb4fdbb6e72186d196cee503b2b643e8346fd4/docs/BENCHMARKS.md
 [omni-jepa-image]: https://raw.githubusercontent.com/172412593/omni-jepa/49eb4fdbb6e72186d196cee503b2b643e8346fd4/assets/fig_v3_per_task_detail.png
+[eta-jepa]: https://github.com/plouis01/ETA-JEPA
+[eta-jepa-stars]: https://img.shields.io/github/stars/plouis01/ETA-JEPA.svg?style=social
+[eta-jepa-readme]: https://github.com/plouis01/ETA-JEPA/blob/92127cfd812a150dbd38f10960cd56080d598183/README.md
+[eta-jepa-results]: https://github.com/plouis01/ETA-JEPA/blob/92127cfd812a150dbd38f10960cd56080d598183/results/audit.md
+[eta-jepa-image]: https://raw.githubusercontent.com/plouis01/ETA-JEPA/92127cfd812a150dbd38f10960cd56080d598183/assets/grid9-memory.png
+[open-jepa-vem]: https://github.com/ada-jh4026/Open-JEPA-VEM
+[open-jepa-vem-stars]: https://img.shields.io/github/stars/ada-jh4026/Open-JEPA-VEM.svg?style=social
+[open-jepa-vem-readme]: https://github.com/ada-jh4026/Open-JEPA-VEM/blob/fbb020a624776207e58a434f91b7ac2a0e4f505f/README.md
+[open-jepa-vem-results]: https://github.com/ada-jh4026/Open-JEPA-VEM/blob/fbb020a624776207e58a434f91b7ac2a0e4f505f/results/blind_demo45_49/blind45_49_dynamic_results.json
+[open-jepa-vem-image]: https://raw.githubusercontent.com/ada-jh4026/Open-JEPA-VEM/fbb020a624776207e58a434f91b7ac2a0e4f505f/assets/figures/fig5_dev_vs_blind_replication.png
+[jepa-lite]: https://github.com/leiqi-ai/JEPA-Lite
+[jepa-lite-stars]: https://img.shields.io/github/stars/leiqi-ai/JEPA-Lite.svg?style=social
+[jepa-lite-readme]: https://github.com/leiqi-ai/JEPA-Lite/blob/cc7f0583af1e859ff6ec662a7db32532fe9419ac/README.md
+[jepa-lite-eval]: https://github.com/leiqi-ai/JEPA-Lite/blob/cc7f0583af1e859ff6ec662a7db32532fe9419ac/jepla/eval.py
+[pusht-jepa]: https://github.com/zhengboju/jepa
+[pusht-jepa-stars]: https://img.shields.io/github/stars/zhengboju/jepa.svg?style=social
+[pusht-jepa-readme]: https://github.com/zhengboju/jepa/blob/db4709f51c9a8eb7e6446210fa1b8aea502946d8/README.md
+[pusht-jepa-notes]: https://github.com/zhengboju/jepa/blob/db4709f51c9a8eb7e6446210fa1b8aea502946d8/RESEARCH.zh.md
+[pusht-jepa-rollout]: https://github.com/zhengboju/jepa/blob/db4709f51c9a8eb7e6446210fa1b8aea502946d8/rollout.py
+[jepa-solved-tracker-papers]: https://jepasolved.com/jepa-papers
+[world-model-atlas]: https://github.com/Gerry9000/world-model-atlas
+[world-model-atlas-stars]: https://img.shields.io/github/stars/Gerry9000/world-model-atlas.svg?style=social
+[world-model-atlas-readme]: https://github.com/Gerry9000/world-model-atlas/blob/15eb54b8b4265bf364f0405a01254df62e70ffe3/README.md
+[world-model-atlas-catalog]: https://github.com/Gerry9000/world-model-atlas/blob/15eb54b8b4265bf364f0405a01254df62e70ffe3/data/world-model-catalog.json

@@ -2,7 +2,7 @@
 
 # Awesome Solved JEPA
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#original-announcement) [![Community projects](https://img.shields.io/badge/Projects-12-blue.svg)](#community-projects) [![Community resources](https://img.shields.io/badge/Resources-6-1A8F7E.svg)](#community-resources-and-trackers) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#original-announcement) [![Community projects](https://img.shields.io/badge/Projects-16-blue.svg)](#community-projects) [![Community resources](https://img.shields.io/badge/Resources-7-1A8F7E.svg)](#community-resources-and-trackers) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
 **Community projects and resources inspired by Junhan Sun’s JEPA announcement.**
 
@@ -36,7 +36,7 @@ English · [简体中文](README.zh-CN.md)
 ## Contents
 
 - [Original announcement](#original-announcement)
-- [Community projects (12)](#community-projects)
+- [Community projects (16)](#community-projects)
   - 🦾 [open_solved_jepa](#open_solved_jepa) · Language-guided manipulation
   - 🔬 [tiny-mm-jepa](#tiny-mm-jepa) · Multimodal learning
   - 🍽️ [jepa-audit](#audit) · Plate reversal test
@@ -49,13 +49,18 @@ English · [简体中文](README.zh-CN.md)
   - 🔬 [jepa-p-sadl](#jepa-p-sadl) · Tangent-space prototype
   - 🦾 [JEPA-Robot](#jepa-robot) · LIBERO replication and fusion ablation
   - 🦾 [Omni-JEPA](#omni-jepa) · Tabletop reversal and control
-- [Community resources and trackers (6)](#community-resources-and-trackers)
+  - 🔬 [ETA-JEPA](#eta-jepa) · Grid9 planning audit
+  - 🦾 [Open-JEPA-VEM](#open-jepa-vem) · Memory under camera blackout
+  - 🔬 [JEPA-Lite](#jepa-lite) · CPU-trained text prototype
+  - 🔬 [Push-T JEPA](#pusht-jepa) · Supply regularization ablation
+- [Community resources and trackers (7)](#community-resources-and-trackers)
   - 🧭 [JEPA Radar](#jepa-radar) · Interactive guide
   - 📚 [solved-jepa](#solved-jepa) · Event archive
   - 🔔 [jepa-watch](#jepa-watch) · Release alerts
   - 📝 [junhan_sun_jepa](#junhan-sun-jepa) · Evidence summary
   - 📚 [Has JEPA been solved?](#has-jepa-been-solved) · Visual field guide
   - 🧭 [JEPA Solved Tracker](#jepa-solved-tracker) · Release status board
+  - 📚 [World Model Atlas](#world-model-atlas) · Checkpoint index and verification rubric
 - [Discussion on X](#discussion-on-x)
 - [Contributing](#contributing)
 
@@ -70,9 +75,9 @@ English · [简体中文](README.zh-CN.md)
 Sun is a PhD student at Zhejiang University. His [research advisors][advisors] are [Prof. Guofeng Zhang][guofeng] at Zhejiang University and [Asst. Prof. Hao Zhao][hao-zhao] at Tsinghua University’s Institute for AI Industry Research (AIR).
 
 > [!IMPORTANT]
-> **December 18, 2026** · We found no official paper, code or weights released for this announcement. Sun did not define “solved” in the post. The projects below are independent experiments. None is a verified reproduction of Sun’s work.
+> **December 21, 2026** · We found no official paper, code or weights released for this announcement. Sun did not define “solved” in the post. The projects below are independent experiments. None is a verified reproduction of Sun’s work.
 >
-> Checked [Sun’s GitHub][sun-github], [ZJU3DV][lab-github], [arXiv][sun-arxiv] and [Sun’s Hugging Face account][sun-weights]. The [December SADL commits][sadl-dec-update] update the earlier SADL release.
+> Checked [Sun’s GitHub][sun-github], [ZJU3DV][lab-github], [arXiv][sun-arxiv] and [Sun’s Hugging Face account][sun-weights]. The [SADL updates][sadl-dec-update] and [INTACT-JEPA fix][intact-dec-update] merged on December 19 (Beijing time) maintain the earlier releases. SADL corrected Direct rollout alignment and updated evaluation sampling. INTACT-JEPA aligned rollout history, restored evaluation defaults and updated installation and data instructions.
 
 ## Community projects
 
@@ -278,6 +283,58 @@ Building on SADL and [open_solved_jepa][solved], the author tests continuous 2-D
 
 ![Per-task results for tabletop reversal, spatial generalization and compound control][omni-jepa-image]
 
+<br>
+
+<a name="eta-jepa"></a>
+
+### ⭐ ETA-JEPA [![GitHub stars][eta-jepa-stars]][eta-jepa]
+
+**By plouis01** · [Repository][eta-jepa] · [README][eta-jepa-readme] · [Audit results][eta-jepa-results]
+
+> A small JEPA world model and a planner, with an audit of how much of the score is learning.
+
+The author cites the December 13 post and [open_solved_jepa][solved]. In CleanJepa’s Grid9 tests with 1,000 fresh tasks per benchmark, ETA-JEPA solved **975/1,000** L2 tasks with distant goals, the deterministic ceiling. A training-frame lookup table with the same planner solved **0/1,000** on that benchmark and kept up with ETA-JEPA on seven of the ten benchmarks. The results cover small grid worlds.
+
+![Grid9 success counts for ETA-JEPA and a training-frame lookup table across ten benchmarks][eta-jepa-image]
+
+<br>
+
+<a name="open-jepa-vem"></a>
+
+### ⭐ Open-JEPA-VEM [![GitHub stars][open-jepa-vem-stars]][open-jepa-vem]
+
+**By Carlos Hu (ada-jh4026)** · [Repository][open-jepa-vem] · [README][open-jepa-vem-readme] · [Blind-start results][open-jepa-vem-results]
+
+> Surprise-Gated Visual-Proprioceptive Episodic Memory for Latent World Models
+
+The author extends [open_solved_jepa][solved] with a memory buffer. During a 20-tick camera blackout in LIBERO-10, using JEPA predictions to bridge missing observations raised success from **30% to 38%** on 50 development rollouts and **32% to 40%** on 50 blind rollouts. In a separate object-displacement test, resetting memory tied the Markov policy at **9%** over 100 pooled rollouts.
+
+![LIBERO-10 success rates on development and blind starts under clean observations, camera blackout and object displacement][open-jepa-vem-image]
+
+<br>
+
+<a name="jepa-lite"></a>
+
+### ⭐ JEPA-Lite [![GitHub stars][jepa-lite-stars]][jepa-lite]
+
+**By Lei Qi (leiqi-ai)** · [Repository][jepa-lite] · [README (Chinese)][jepa-lite-readme] · [Evaluation code][jepa-lite-eval]
+
+> A lightweight joint-embedding predictive architecture for text.
+
+The author discusses Sun’s December 13 announcement and builds a CPU-trained text prototype from published SADL and INTACT ideas. After 299 pretraining steps and 300 readout steps on a four-document, 16,548-token corpus, the author reports an encoder effective rank of **117.04 out of 320** and character-level perplexity of **4.54** on the project corpus. The evaluation covers neither a public benchmark nor multimodal inputs.
+
+<br>
+
+<a name="pusht-jepa"></a>
+
+### ⭐ Push-T JEPA [![GitHub stars][pusht-jepa-stars]][pusht-jepa]
+
+**By zhengboju** · [Repository][pusht-jepa] · [README (Chinese)][pusht-jepa-readme] · [Research notes (Chinese)][pusht-jepa-notes] · [Rollout code][pusht-jepa-rollout]
+
+> A vision–action model trained from scratch, with `sadl`, `no-supply` and `bc` runs.
+
+The author checks the December 13 claim against public evidence and tests a vision-only Push-T model with an INTACT-style action head and a variance-based demand term. In a one-seed, 600-step CPU pilot, test action RMSE was **25.65** with the SADL-style loss, **26.78** without supply regularization and **25.59** with behavior cloning. All three scored **0/30** from matched starts at the **95%** target coverage threshold.
+
 
 ## Community resources and trackers
 
@@ -336,11 +393,21 @@ Alexis Plascencia’s guide uses an animated falling-glass example to explain la
 
 ### JEPA Solved Tracker
 
-**By JEPA Solved Tracker** · [Website][jepa-solved-tracker]
+**By JEPA Solved Tracker** · [Website][jepa-solved-tracker] · [Paper reading list][jepa-solved-tracker-papers]
 
 > Status board, timeline and sources, with last-checked times.
 
-An independent site that tracks paper, code, weights and independent reproduction separately. It links to Sun’s post, earlier SADL and INTACT work, and [open_solved_jepa][solved].
+An independent site that tracks paper, code, weights and independent reproduction separately. It links to Sun’s post, earlier SADL and INTACT work, and [open_solved_jepa][solved]. The December 20 reading list groups JEPA papers by year and topic and adds reading notes.
+
+<a name="world-model-atlas"></a>
+
+### World Model Atlas [![GitHub stars][world-model-atlas-stars]][world-model-atlas]
+
+**By Gerry Burde (Gerry9000)** · [Repository][world-model-atlas] · [README][world-model-atlas-readme] · [Catalog JSON][world-model-atlas-catalog]
+
+> A curated, 3-tier research atlas, open-weights checkpoint index, collapse-prevention benchmark ledger, and six-gate verification tracker for Joint-Embedding Predictive Architectures (JEPA) and latent world models.
+
+The catalog records Sun’s December 13 claim as unverified and gives the author’s criteria for verification, including cross-modal transfer, hardware trials and independent replication. It indexes public checkpoints and distinguishes the status of the announcement from the results of community experiments.
 
 
 ## Discussion on X
@@ -461,7 +528,8 @@ Have a community experiment, resource, tracker or official release update relate
 [lab-github]: https://github.com/zju3dv
 [sun-arxiv]: https://arxiv.org/search/?query=Junhan+Sun&searchtype=author&order=-announced_date_first
 [sun-weights]: https://huggingface.co/DavidSunok
-[sadl-dec-update]: https://github.com/zju3dv/SADL/commit/dc19e23622091251d84ce31cf69b6f8c9e5c493c
+[sadl-dec-update]: https://github.com/zju3dv/SADL/compare/dc19e23622091251d84ce31cf69b6f8c9e5c493c...193a50621ddfc47a5a5f07c5a93c700b2b22fefc
+[intact-dec-update]: https://github.com/zju3dv/INTACT-JEPA/commit/69f8a2e96c00417a1df1b321e736d2e2634ebe30
 [centered-libero]: https://github.com/vanwayplus/open_solved_jepa/blob/83d3af6bd679f65f5573591074dbd1e550533523/benchmarks/01_libero_40/v0_20shot_closedloop.json
 [centered-reversal]: https://github.com/vanwayplus/open_solved_jepa/blob/83d3af6bd679f65f5573591074dbd1e550533523/benchmarks/02_unseen_language/bidirectional_zero_wlex_3d.json
 [centered-readme]: https://github.com/vanwayplus/open_solved_jepa/blob/83d3af6bd679f65f5573591074dbd1e550533523/README.md
@@ -477,3 +545,27 @@ Have a community experiment, resource, tracker or official release update relate
 [omni-jepa-readme]: https://github.com/172412593/omni-jepa/blob/49eb4fdbb6e72186d196cee503b2b643e8346fd4/README.md
 [omni-jepa-benchmarks]: https://github.com/172412593/omni-jepa/blob/49eb4fdbb6e72186d196cee503b2b643e8346fd4/docs/BENCHMARKS.md
 [omni-jepa-image]: https://raw.githubusercontent.com/172412593/omni-jepa/49eb4fdbb6e72186d196cee503b2b643e8346fd4/assets/fig_v3_per_task_detail.png
+[eta-jepa]: https://github.com/plouis01/ETA-JEPA
+[eta-jepa-stars]: https://img.shields.io/github/stars/plouis01/ETA-JEPA.svg?style=social
+[eta-jepa-readme]: https://github.com/plouis01/ETA-JEPA/blob/92127cfd812a150dbd38f10960cd56080d598183/README.md
+[eta-jepa-results]: https://github.com/plouis01/ETA-JEPA/blob/92127cfd812a150dbd38f10960cd56080d598183/results/audit.md
+[eta-jepa-image]: https://raw.githubusercontent.com/plouis01/ETA-JEPA/92127cfd812a150dbd38f10960cd56080d598183/assets/grid9-memory.png
+[open-jepa-vem]: https://github.com/ada-jh4026/Open-JEPA-VEM
+[open-jepa-vem-stars]: https://img.shields.io/github/stars/ada-jh4026/Open-JEPA-VEM.svg?style=social
+[open-jepa-vem-readme]: https://github.com/ada-jh4026/Open-JEPA-VEM/blob/fbb020a624776207e58a434f91b7ac2a0e4f505f/README.md
+[open-jepa-vem-results]: https://github.com/ada-jh4026/Open-JEPA-VEM/blob/fbb020a624776207e58a434f91b7ac2a0e4f505f/results/blind_demo45_49/blind45_49_dynamic_results.json
+[open-jepa-vem-image]: https://raw.githubusercontent.com/ada-jh4026/Open-JEPA-VEM/fbb020a624776207e58a434f91b7ac2a0e4f505f/assets/figures/fig5_dev_vs_blind_replication.png
+[jepa-lite]: https://github.com/leiqi-ai/JEPA-Lite
+[jepa-lite-stars]: https://img.shields.io/github/stars/leiqi-ai/JEPA-Lite.svg?style=social
+[jepa-lite-readme]: https://github.com/leiqi-ai/JEPA-Lite/blob/cc7f0583af1e859ff6ec662a7db32532fe9419ac/README.md
+[jepa-lite-eval]: https://github.com/leiqi-ai/JEPA-Lite/blob/cc7f0583af1e859ff6ec662a7db32532fe9419ac/jepla/eval.py
+[pusht-jepa]: https://github.com/zhengboju/jepa
+[pusht-jepa-stars]: https://img.shields.io/github/stars/zhengboju/jepa.svg?style=social
+[pusht-jepa-readme]: https://github.com/zhengboju/jepa/blob/db4709f51c9a8eb7e6446210fa1b8aea502946d8/README.md
+[pusht-jepa-notes]: https://github.com/zhengboju/jepa/blob/db4709f51c9a8eb7e6446210fa1b8aea502946d8/RESEARCH.zh.md
+[pusht-jepa-rollout]: https://github.com/zhengboju/jepa/blob/db4709f51c9a8eb7e6446210fa1b8aea502946d8/rollout.py
+[jepa-solved-tracker-papers]: https://jepasolved.com/jepa-papers
+[world-model-atlas]: https://github.com/Gerry9000/world-model-atlas
+[world-model-atlas-stars]: https://img.shields.io/github/stars/Gerry9000/world-model-atlas.svg?style=social
+[world-model-atlas-readme]: https://github.com/Gerry9000/world-model-atlas/blob/15eb54b8b4265bf364f0405a01254df62e70ffe3/README.md
+[world-model-atlas-catalog]: https://github.com/Gerry9000/world-model-atlas/blob/15eb54b8b4265bf364f0405a01254df62e70ffe3/data/world-model-catalog.json
