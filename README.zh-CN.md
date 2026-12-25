@@ -2,7 +2,7 @@
 
 # Awesome Solved JEPA
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#原始声明) [![Community projects](https://img.shields.io/badge/Projects-16-blue.svg)](#社区项目) [![Community resources](https://img.shields.io/badge/Resources-7-1A8F7E.svg)](#社区资源与工具) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#参与贡献)
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Official release pending](https://img.shields.io/badge/Release-pending-orange.svg)](#原始声明) [![Community projects](https://img.shields.io/badge/Projects-26-blue.svg)](#社区项目) [![Community resources](https://img.shields.io/badge/Resources-8-1A8F7E.svg)](#社区资源与工具) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#参与贡献)
 
 **孙俊涵 JEPA 声明相关的社区项目与资料。**
 
@@ -36,7 +36,7 @@
 ## 目录
 
 - [原始声明](#原始声明)
-- [社区项目（16）](#社区项目)
+- [社区项目（26）](#社区项目)
   - 🦾 [open_solved_jepa](#open_solved_jepa) · 语言指令与机器人操作
   - 🔬 [tiny-mm-jepa](#tiny-mm-jepa) · 多模态互学
   - 🍽️ [jepa-audit](#audit) · 餐盘反向移动测试
@@ -53,7 +53,17 @@
   - 🦾 [Open-JEPA-VEM](#open-jepa-vem) · 相机黑屏与记忆机制
   - 🔬 [JEPA-Lite](#jepa-lite) · CPU 训练的文本原型
   - 🔬 [Push-T JEPA](#pusht-jepa) · 供给正则消融
-- [社区资源与工具（7）](#社区资源与工具)
+  - 🔬 [INTACT 动作头微调](#intact-head-finetune) · 无搜索控制复核
+  - 🔬 [SP-SDL](#sp-sdl) · SADL 正则与 LIBERO-40
+  - 🦾 [INTACT-Zero-Hi3403](#intact-zero-hi3403) · NPU 部署
+  - 🔬 [StreamSADL](#streamsadl) · 批归一化与坍塌复核
+  - 🦾 [Sphere-WM](#sphere-wm) · LIBERO-10 相机黑屏
+  - 🔬 [LatentLab](#latentlab) · 十项 MuJoCo 任务对比
+  - 🔬 [JEPA 小球实验室](#jepa-ball-lab) · 目标状态差分消融
+  - 🔬 [jepa-gramreg](#jepa-gramreg) · 多任务视觉控制
+  - 🔬 [WXY-JEPA](#wxy-jepa) · 二维推物中的带校验规划
+  - 🔬 [JEPA-RSI](#jepa-rsi) · 文本与代码的潜空间重排
+- [社区资源与工具（8）](#社区资源与工具)
   - 🧭 [JEPA Radar](#jepa-radar) · 交互式指南
   - 📚 [solved-jepa](#solved-jepa) · 事件归档
   - 🔔 [jepa-watch](#jepa-watch) · 发布提醒
@@ -61,6 +71,7 @@
   - 📚 [Has JEPA been solved?](#has-jepa-been-solved) · 可视化指南
   - 🧭 [JEPA Solved Tracker](#jepa-solved-tracker) · 发布状态面板
   - 📚 [World Model Atlas](#world-model-atlas) · 权重索引与核验标准
+  - 📚 [JEPA 可复现性审查](#jepa-reproducibility-audit) · 声明与证据登记表
 - [讨论时间线](#讨论时间线)
 - [参与贡献](#参与贡献)
 
@@ -75,9 +86,11 @@
 孙俊涵是浙江大学博士生。他的[导师][advisors]是浙江大学[章国锋教授][guofeng]和清华大学智能产业研究院（AIR）[赵昊助理教授][hao-zhao]。
 
 > [!IMPORTANT]
-> **截至 2026 年 12 月 21 日**，尚未找到孙俊涵为这次声明发布的论文、代码或模型权重。原帖没有说明怎样算“解决了 JEPA”。以下项目均为社区独立实验，目前尚无可验证的复现。
+> **截至 2026 年 12 月 25 日**，尚未找到孙俊涵为这次声明发布的论文、代码或模型权重。原帖没有说明怎样算“解决了 JEPA”。以下项目均为社区独立实验，目前尚无可验证的复现。
 >
 > 已查阅[孙俊涵的 GitHub][sun-github]、[ZJU3DV][lab-github]、[arXiv][sun-arxiv] 和[孙俊涵的 Hugging Face 账号][sun-weights]。北京时间 12 月 19 日合入的 [SADL 更新][sadl-dec-update]和 [INTACT-JEPA 修复][intact-dec-update]均为已有项目的维护。SADL 修正了 Direct 推演的对齐并更新了评估采样。INTACT-JEPA 修正了推演历史对齐，恢复了评估默认配置，并更新了安装和数据说明。
+>
+> **12 月 23 日**　[孙俊涵发布了 INTACT-Zero 演示][intact-zero-post]。[项目页面][intact-zero-site]介绍了一套约 1,800 万参数的策略，每项任务使用 500–1,000 条仿真轨迹从零训练，未经真机微调就部署到实体机器人。[公开仓库快照][intact-zero-source]包含项目页面与媒体文件。尚未找到相关论文、模型代码或权重，演示帖也未将 INTACT-Zero 与 12 月 13 日的开源承诺联系起来。
 
 ## 社区项目
 
@@ -335,6 +348,132 @@
 
 作者核查了 12 月 13 日声明的公开证据，并在纯视觉 Push-T 上测试 INTACT 风格的动作头和基于方差的需求项。在单种子、600 步的 CPU 先导实验中，SADL 风格损失、去除供给正则与行为克隆三组的测试动作 RMSE 分别为 **25.65**、**26.78** 和 **25.59**。在同一组起点、**95%** 目标覆盖率门槛下，三组均为 **0/30**。
 
+<br>
+
+<a name="intact-head-finetune"></a>
+
+### ⭐ INTACT 动作头微调 [![GitHub stars][intact-head-finetune-stars]][intact-head-finetune]
+
+**作者 Kewei Duan（Keweid）** · [仓库][intact-head-finetune] · [README][intact-head-finetune-readme] · [PushT 对比][intact-head-finetune-pusht] · [Cube 分析][intact-head-finetune-cube]
+
+> 微调 INTACT 动作头，实现无搜索控制。
+
+作者冻结已发布的 INTACT 预测器，仅微调动作头。在三个基准权重上各进行 1,000 次确认试验后，PushT 无搜索成功率从 **88.5%** 升至 **92.5%**。在一组预先指定的 1,000 次 Cube 试验中，成功率从 **100.0%** 降至 **98.4%**。加入开环模仿项后，该组恢复至 **100.0%**。
+
+<br>
+
+<a name="sp-sdl"></a>
+
+### ⭐ SP-SDL [![GitHub stars][sp-sdl-stars]][sp-sdl]
+
+**作者 Yipeng Cheng（cryptoSUN2049）** · [仓库][sp-sdl] · [README][sp-sdl-readme] · [基准表][sp-sdl-benchmarks] · [结果 JSON][sp-sdl-results]
+
+> 用一行代码加速 SADL。
+
+在 PushT、Cube、Reacher 和 TwoRoom 共 1,200 次试验中，用 SP-SDL v3.3 替换 SADL 正则后，LeWM 的 CEM 规划成功率从 **59.50%** 升至 **75.83%**。在作者单独实现的 LIBERO-40 上，采用两步动作块的首组 120 次对照中，SP-SDL 为 **67/120**、SADL 为 **63/120**（配对 p = 0.704）。动作块改为五步后，分别为 **56/120** 和 **63/120**（配对 p = 0.291）。作者披露旧版数据加载器的问题以同样方式影响了各组 **14.9%** 的转移样本。
+
+<br>
+
+<a name="intact-zero-hi3403"></a>
+
+### ⭐ INTACT-Zero-Hi3403 [![GitHub stars][intact-zero-hi3403-stars]][intact-zero-hi3403]
+
+**作者 GitBubble** · [仓库][intact-zero-hi3403] · [README][intact-zero-hi3403-readme] · [测试报告][intact-zero-hi3403-report] · [实板结果][intact-zero-hi3403-results]
+
+> 海思 Hi3403 / SS928（OrangePi AIFLY）INTACT-JEPA / SADL 端侧世界模型全 NPU 闭环部署套件。
+
+量化 SADL 模型在 OrangePi 3403 板上推理，任务在仿真中运行。其 TwoRoom（**10/10**）和 PushT（**8/10**）结果与 PyTorch FP32 基线一致。作者还对重建的三相机 INTACT-Zero 模型测了板端模块一致性与延迟。上述闭环次数对应已公开的 SADL 模型。
+
+![Hi3403 板驱动的 TwoRoom、PushT 和 UR5e 仿真演示][intact-zero-hi3403-image]
+
+<br>
+
+<a name="streamsadl"></a>
+
+### ⭐ StreamSADL [![GitHub stars][streamsadl-stars]][streamsadl]
+
+**作者 thahoa04** · [仓库][streamsadl] · [README][streamsadl-readme] · [TwoRoom 结果][streamsadl-results]
+
+> 面向 JEPA 的规范锁定、Dropout 不变与流式协方差供需正则。
+
+作者用公开的 SADL TwoRoom 数据训练 ViT-Tiny，共 380 步，每批 64 帧。相较于使用批归一化的原版 SADL，StreamSADL 将经过幅度筛选的投影有效秩（RankMe）从 **55.56** 提高到 **90.64**，但用保存的权重评估时，动作均方误差从 **0.3504** 升至 **0.5626**。该实验在录制数据上测量预测与表征指标。
+
+<br>
+
+<a name="sphere-wm"></a>
+
+### ⭐ Sphere-WM [![GitHub stars][sphere-wm-stars]][sphere-wm]
+
+**作者 William Muskus（William-muskus）** · [仓库][sphere-wm] · [README][sphere-wm-readme] · [实验方案][sphere-wm-protocol] · [黑屏测试结果][sphere-wm-results]
+
+> 基于 Fisher–Rao 主丛的曲率世界模型。
+
+项目使用 [open_solved_jepa][solved] 的 MuJoCo 评估框架。在 50 次 LIBERO-10 试验中，主视角相机在每局 40% 的时间内被遮挡。使用同一权重、无需重训时，加法融合相较联合融合将成功次数从 **7/50** 提升至 **18/50**。两种配置在其中两项任务上均为 **0/5**。
+
+<br>
+
+<a name="latentlab"></a>
+
+### ⭐ LatentLab [![GitHub stars][latentlab-stars]][latentlab]
+
+**作者 Wayne Jin（WayneJin0918）** · [仓库][latentlab] · [README][latentlab-readme] · [机器人基准][latentlab-robo] · [结果 JSON][latentlab-results]
+
+> 为什么用 JEPA，什么是 JEPA：开放、可复现的基准与工具箱。
+
+LatentBench-Robo 对比了受 [open_solved_jepa][solved] 启发的语言与视觉目标版本，覆盖 10 项 MuJoCo 任务和三个种子。语言版在五项 Simple 任务上为 **11.7%**，在五项 Hard 任务上为 **0.0%**。提供真实目标画面的视觉版对应为 **8.3%** 和 **0.6%**。两个版本均为社区实现。
+
+<br>
+
+<a name="jepa-ball-lab"></a>
+
+### ⭐ JEPA 小球实验室 [![GitHub stars][jepa-ball-lab-stars]][jepa-ball-lab]
+
+**作者 yhklag** · [仓库][jepa-ball-lab] · [README][jepa-ball-lab-readme] · [第 36 课结果][jepa-ball-lab-results]
+
+> 通过运动预测、随机背景与反向轨迹对照，逐步理解自监督学习。
+
+第 36 课将 [open_solved_jepa][solved] 的状态差分用于单球仿真与视觉目标。作者使用图像和直接输出推力的动作头，在三个种子、四类陌生条件下共进行 **12,288** 次试验。将有、无辅助预测两组的配对结果取平均，相对目标特征比绝对目标特征的成功率高 **0.012 个百分点**。对两种目标表示取平均，加入辅助预测后成功率提高 **0.110 个百分点**。
+
+![小球在熟悉场地、阻力、重力和隐藏挡板下的轨迹][jepa-ball-lab-image]
+
+<br>
+
+<a name="jepa-gramreg"></a>
+
+### ⭐ jepa-gramreg [![GitHub stars][jepa-gramreg-stars]][jepa-gramreg]
+
+**作者 TPFLegionaire** · [仓库][jepa-gramreg] · [README][jepa-gramreg-readme] · [三相机结果][jepa-gramreg-results]
+
+> 用于动作条件 JEPA 世界模型的纯 PyTorch 插件层。
+
+作者将基于可控性的正则与采用 INTACT 风格动作头的联合训练 SADL 基线比较。在 v1.5 三相机基准中，每种条件覆盖五个种子、120 次任务试验。完整视觉变化下，对接误差小于 4 厘米的逐任务成功率分别为 **59.17%** 和 **50.00%**。在干净的数字孪生场景中，分别为 **63.33%** 和 **90.83%**。
+
+![jepa-gramreg v1.5 在干净、视觉变化和相机黑屏条件下的结果][jepa-gramreg-image]
+
+<br>
+
+<a name="wxy-jepa"></a>
+
+### ⭐ WXY-JEPA [![GitHub stars][wxy-jepa-stars]][wxy-jepa]
+
+**作者 WXY-JEPA Contributors（chy3xyz）** · [仓库][wxy-jepa] · [README][wxy-jepa-readme] · [实验报告][wxy-jepa-results]
+
+> 三源世界模型 · 物 → 象 → 义
+
+作者在 32 × 32 合成推物任务中测试 INTACT 风格的意图头与 SADL。在三个 CPU 种子上，联合模型采用单步带校验规划时平均成功率为 **66.67%**，使用 CEM 的基线模型为 **28.33%**。联合模型的贪心控制平均为 **49.44%**。带校验组与基线的模型和规划器均不同。
+
+<br>
+
+<a name="jepa-rsi"></a>
+
+### ⭐ JEPA-RSI [![GitHub stars][jepa-rsi-stars]][jepa-rsi]
+
+**作者 Chleba** · [仓库][jepa-rsi] · [README][jepa-rsi-readme] · [工程报告][jepa-rsi-report] · [评估 JSON][jepa-rsi-results]
+
+> 在单张 RTX 5090 上进行后训练。
+
+项目将 [open_solved_jepa][solved] 的切向预测器用于书面答案重排。作者在 104 道题上每题采样 4 次，估算的整体 `pass@1` 从基线的 **53.61%** 升至 v2 的 **65.87%**，但在 18 道 LiveCodeBench v6 题上从 **45.8%** 降至 **40.3%**。其中有 30 道题的候选答案有对有错，v2 验证器在不执行候选答案的情况下选对了 **24/30** 题。
+
 
 ## 社区资源与工具
 
@@ -408,6 +547,16 @@ Alexis Plascencia 以玻璃杯掉落的动画讲解潜空间预测和表征坍�
 > 面向 JEPA 和潜空间世界模型的三层研究图谱、开放权重索引、防坍塌基准记录与六项核验进度。
 
 目录将孙俊涵 12 月 13 日的声明标为未经验证，并列出作者设定的核验标准，包括跨模态迁移、实机试验和独立复现。目录也收录公开权重，并将声明进展与社区实验结果分别记录。
+
+<a name="jepa-reproducibility-audit"></a>
+
+### JEPA 可复现性审查 [![GitHub stars][jepa-reproducibility-audit-stars]][jepa-reproducibility-audit]
+
+**作者 ToniAdreal** · [仓库][jepa-reproducibility-audit] · [README][jepa-reproducibility-audit-readme] · [声明登记表][jepa-reproducibility-audit-registry]
+
+> JEPA 研究软件可复现性审查的复现材料。
+
+登记表记录了截至 12 月 19 日孙俊涵声明的公开发布证据，以及对 [open_solved_jepa][solved] 权重加载方式的审查。上游项目随后修改了[权重加载与保存方式][solved-checkpoint-update]。材料也登记了仍在复测的早期 JEPA 项目结果。
 
 
 ## 讨论时间线
@@ -569,3 +718,60 @@ Alexis Plascencia 以玻璃杯掉落的动画讲解潜空间预测和表征坍�
 [world-model-atlas-stars]: https://img.shields.io/github/stars/Gerry9000/world-model-atlas.svg?style=social
 [world-model-atlas-readme]: https://github.com/Gerry9000/world-model-atlas/blob/15eb54b8b4265bf364f0405a01254df62e70ffe3/README.md
 [world-model-atlas-catalog]: https://github.com/Gerry9000/world-model-atlas/blob/15eb54b8b4265bf364f0405a01254df62e70ffe3/data/world-model-catalog.json
+[intact-zero-post]: https://x.com/DavidSunok47/status/2135715950850867289
+[intact-zero-site]: https://roboparty.github.io/INTACT-Zero/
+[intact-zero-source]: https://github.com/Roboparty/INTACT-Zero/tree/d592ca1ab01f3c72c85cf135fb546392b3636644
+[intact-head-finetune]: https://github.com/Keweid/intact-head-finetune
+[intact-head-finetune-stars]: https://img.shields.io/github/stars/Keweid/intact-head-finetune.svg?style=social
+[intact-head-finetune-readme]: https://github.com/Keweid/intact-head-finetune/blob/e90bfe9390bac6553aa595e6dd726c0221be565a/README.md
+[intact-head-finetune-pusht]: https://github.com/Keweid/intact-head-finetune/blob/e90bfe9390bac6553aa595e6dd726c0221be565a/code/confirm_only.py
+[intact-head-finetune-cube]: https://github.com/Keweid/intact-head-finetune/blob/e90bfe9390bac6553aa595e6dd726c0221be565a/code/cube_window.py
+[sp-sdl]: https://github.com/cryptoSUN2049/SP-SDL-slim
+[sp-sdl-stars]: https://img.shields.io/github/stars/cryptoSUN2049/SP-SDL-slim.svg?style=social
+[sp-sdl-readme]: https://github.com/cryptoSUN2049/SP-SDL-slim/blob/ab02634e60c02049079ac373940e12c1d454a778/README.md
+[sp-sdl-benchmarks]: https://github.com/cryptoSUN2049/SP-SDL-slim/blob/ab02634e60c02049079ac373940e12c1d454a778/docs/BENCHMARKS.md
+[sp-sdl-results]: https://github.com/cryptoSUN2049/SP-SDL-slim/blob/ab02634e60c02049079ac373940e12c1d454a778/receipts/BENCHMARK_SUMMARY.json
+[intact-zero-hi3403]: https://github.com/GitBubble/intact-zero-hi3403
+[intact-zero-hi3403-stars]: https://img.shields.io/github/stars/GitBubble/intact-zero-hi3403.svg?style=social
+[intact-zero-hi3403-readme]: https://github.com/GitBubble/intact-zero-hi3403/blob/242d2ef42579eb1b042a451283ce9fa0801317af/README.md
+[intact-zero-hi3403-report]: https://github.com/GitBubble/intact-zero-hi3403/blob/242d2ef42579eb1b042a451283ce9fa0801317af/docs/TEST_REPORT.md
+[intact-zero-hi3403-results]: https://github.com/GitBubble/intact-zero-hi3403/blob/242d2ef42579eb1b042a451283ce9fa0801317af/reports/live_board_v2_results.json
+[intact-zero-hi3403-image]: https://raw.githubusercontent.com/GitBubble/intact-zero-hi3403/242d2ef42579eb1b042a451283ce9fa0801317af/assets/hero_demo.gif
+[streamsadl]: https://github.com/thahoa04/streamsadl
+[streamsadl-stars]: https://img.shields.io/github/stars/thahoa04/streamsadl.svg?style=social
+[streamsadl-readme]: https://github.com/thahoa04/streamsadl/blob/ac7a3e83f6ee9fabc71914df7f8b047cfa91c7d3/README.md
+[streamsadl-results]: https://github.com/thahoa04/streamsadl/blob/ac7a3e83f6ee9fabc71914df7f8b047cfa91c7d3/results/bench6_official_tworoom_cuda.json
+[sphere-wm]: https://github.com/William-muskus/sphere-wm
+[sphere-wm-stars]: https://img.shields.io/github/stars/William-muskus/sphere-wm.svg?style=social
+[sphere-wm-readme]: https://github.com/William-muskus/sphere-wm/blob/ad5e86f5cf346bf36a22224d3758834ec9153713/README.md
+[sphere-wm-protocol]: https://github.com/William-muskus/sphere-wm/blob/ad5e86f5cf346bf36a22224d3758834ec9153713/REPRODUCIBILITY.md
+[sphere-wm-results]: https://github.com/William-muskus/sphere-wm/blob/ad5e86f5cf346bf36a22224d3758834ec9153713/results/libero10_multimodal_blackout.json
+[latentlab]: https://github.com/WayneJin0918/LatentLab
+[latentlab-stars]: https://img.shields.io/github/stars/WayneJin0918/LatentLab.svg?style=social
+[latentlab-readme]: https://github.com/WayneJin0918/LatentLab/blob/93311c18ca37773dd6e0c6e7821a1afc0b2f649d/README.md
+[latentlab-robo]: https://github.com/WayneJin0918/LatentLab/blob/93311c18ca37773dd6e0c6e7821a1afc0b2f649d/latentbench-robo/README.md
+[latentlab-results]: https://github.com/WayneJin0918/LatentLab/blob/93311c18ca37773dd6e0c6e7821a1afc0b2f649d/benchmarks/v20_robo_v2_with_lewam_sft.json
+[jepa-ball-lab]: https://github.com/yhklag/jepa-ball-lab
+[jepa-ball-lab-stars]: https://img.shields.io/github/stars/yhklag/jepa-ball-lab.svg?style=social
+[jepa-ball-lab-readme]: https://github.com/yhklag/jepa-ball-lab/blob/7ccfb8af489ec3e429a58551f306bf4dad153472/README.md
+[jepa-ball-lab-results]: https://github.com/yhklag/jepa-ball-lab/blob/7ccfb8af489ec3e429a58551f306bf4dad153472/runs/lesson36.json
+[jepa-ball-lab-image]: https://raw.githubusercontent.com/yhklag/jepa-ball-lab/7ccfb8af489ec3e429a58551f306bf4dad153472/lesson36.png
+[jepa-gramreg]: https://github.com/TPFLegionaire/jepa-gramre
+[jepa-gramreg-stars]: https://img.shields.io/github/stars/TPFLegionaire/jepa-gramre.svg?style=social
+[jepa-gramreg-readme]: https://github.com/TPFLegionaire/jepa-gramre/blob/1241ba56dead242f00d2654645e6ae9bef47cf9d/README.md
+[jepa-gramreg-results]: https://github.com/TPFLegionaire/jepa-gramre/blob/1241ba56dead242f00d2654645e6ae9bef47cf9d/results/v15_multitask_3cam_sim2wild_results.json
+[jepa-gramreg-image]: https://raw.githubusercontent.com/TPFLegionaire/jepa-gramre/1241ba56dead242f00d2654645e6ae9bef47cf9d/docs/assets/card21_v15_multitask_3cam_sim2wild.png
+[wxy-jepa]: https://github.com/chy3xyz/wxy-jepa
+[wxy-jepa-stars]: https://img.shields.io/github/stars/chy3xyz/wxy-jepa.svg?style=social
+[wxy-jepa-readme]: https://github.com/chy3xyz/wxy-jepa/blob/96cf9f8ef9732a5ac309cc964c821f3070a6e5ff/README.md
+[wxy-jepa-results]: https://github.com/chy3xyz/wxy-jepa/blob/96cf9f8ef9732a5ac309cc964c821f3070a6e5ff/docs/experiments.md
+[jepa-rsi]: https://github.com/Chleba/jepa_rsi_llm
+[jepa-rsi-stars]: https://img.shields.io/github/stars/Chleba/jepa_rsi_llm.svg?style=social
+[jepa-rsi-readme]: https://github.com/Chleba/jepa_rsi_llm/blob/e9208622cf133a3f4aea604bf345c59dae5267bf/README.md
+[jepa-rsi-report]: https://github.com/Chleba/jepa_rsi_llm/blob/e9208622cf133a3f4aea604bf345c59dae5267bf/REPORT.md
+[jepa-rsi-results]: https://github.com/Chleba/jepa_rsi_llm/blob/e9208622cf133a3f4aea604bf345c59dae5267bf/results/eval_full104_v2_c4.json
+[jepa-reproducibility-audit]: https://github.com/ToniAdreal/jepa-reproducibility-audit
+[jepa-reproducibility-audit-stars]: https://img.shields.io/github/stars/ToniAdreal/jepa-reproducibility-audit.svg?style=social
+[jepa-reproducibility-audit-readme]: https://github.com/ToniAdreal/jepa-reproducibility-audit/blob/9f78e9704ae970e236a47b15313a89209aeac70f/README.md
+[jepa-reproducibility-audit-registry]: https://github.com/ToniAdreal/jepa-reproducibility-audit/blob/9f78e9704ae970e236a47b15313a89209aeac70f/CLAIM_REGISTRY.csv
+[solved-checkpoint-update]: https://github.com/vanwayplus/open_solved_jepa/compare/83d3af6bd679f65f5573591074dbd1e550533523...bb911b701cae3786444c015038fde522f5601714
